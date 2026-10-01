@@ -1,0 +1,4 @@
+**/target/
+*.doc
+*.docx
+.DS_Store
