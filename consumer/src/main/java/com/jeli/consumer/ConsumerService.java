@@ -1,0 +1,13 @@
+package com.jeli.consumer;
+
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ConsumerService {
+
+    @RabbitListener(queues = "myQueue")
+    public void receiveMessage(String message) {
+        System.out.println("Pesan diterima: " + message);
+    }
+}
