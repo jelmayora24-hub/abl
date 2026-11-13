@@ -1,0 +1,19 @@
+$kind: http-request
+name: Tambah Order (Gateway)
+method: POST
+url: 'http://localhost:8080/order/api/order'
+order: 4000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1MTQ1MTY5fQ.PLcgU5MrOdqXl752B1peZeSmRBUKCCDMM0oujj3YCUs'
+body:
+  type: json
+  content: |-
+    {
+      "pelangganId": 1,
+      "produkId": 2,
+      "jumlah": 4,
+      "tanggal": "2026-11-20"
+    }

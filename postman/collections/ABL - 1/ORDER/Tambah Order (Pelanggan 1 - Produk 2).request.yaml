@@ -1,0 +1,17 @@
+﻿$kind: http-request
+name: Tambah Order (Pelanggan 1 - Produk 2)
+method: POST
+url: 'http://localhost:8082/api/order'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "pelangganId": 1,
+      "produkId": 2,
+      "jumlah": 4,
+      "tanggal": "2026-11-06"
+    }

@@ -1,0 +1,16 @@
+﻿$kind: http-request
+name: Tambah Produk 2
+method: POST
+url: 'http://localhost:8081/api/produk'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nama": "Mouse Logitech",
+      "satuan": "Unit",
+      "harga": 200000
+    }

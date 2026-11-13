@@ -1,0 +1,17 @@
+$kind: http-request
+name: Update Produk
+method: PUT
+url: 'http://localhost:8081/api/produk/1'
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nama": "Laptop ASUS ROG",
+      "satuan": "Unit",
+      "harga": 12000000
+    }
+

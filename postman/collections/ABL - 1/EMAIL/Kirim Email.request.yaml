@@ -1,0 +1,16 @@
+$kind: http-request
+name: Kirim Email
+method: POST
+url: 'http://localhost:8086/api/email/send'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "to": "jelmayora24@gmail.com",
+      "subject": "Struk Pembelian Order #1",
+      "body": "Halo Jeli,\n\nTerima kasih telah melakukan pemesanan. Berikut rincian order Anda:\nID Order : 1\nTanggal  : 2026-11-20\nProduk   : Laptop ASUS\nJumlah   : 5\nTotal    : Rp 50000000\n\nSalam,\nToko Jeli"
+    }

@@ -1,0 +1,17 @@
+﻿$kind: http-request
+name: Update Pelanggan
+method: PUT
+url: 'http://localhost:8083/api/pelanggan/1'
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kode": "PLG01",
+      "nama": "Jeli",
+      "alamat": "Padang",
+      "email": "jelmayora24@gmail.com"
+    }

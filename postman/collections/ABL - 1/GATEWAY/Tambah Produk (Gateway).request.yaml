@@ -1,0 +1,18 @@
+$kind: http-request
+name: Tambah Produk (Gateway)
+method: POST
+url: 'http://localhost:8080/produk/api/produk'
+order: 1500
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1MTQ1MTY5fQ.PLcgU5MrOdqXl752B1peZeSmRBUKCCDMM0oujj3YCUs'
+body:
+  type: json
+  content: |-
+    {
+      "nama": "Keyboard Mechanical",
+      "satuan": "Unit",
+      "harga": 500000
+    }

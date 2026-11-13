@@ -1,0 +1,5 @@
+﻿$kind: http-request
+name: Get Semua Pelanggan
+method: GET
+url: 'http://localhost:8083/api/pelanggan'
+order: 3000

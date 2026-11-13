@@ -1,0 +1,5 @@
+﻿$kind: http-request
+name: Hapus Order
+method: DELETE
+url: 'http://localhost:8082/api/order/1'
+order: 7000

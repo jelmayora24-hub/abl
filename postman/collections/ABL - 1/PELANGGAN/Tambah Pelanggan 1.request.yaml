@@ -1,0 +1,17 @@
+﻿$kind: http-request
+name: Tambah Pelanggan 1
+method: POST
+url: 'http://localhost:8083/api/pelanggan'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kode": "PLG01",
+      "nama": "Jeli",
+      "alamat": "Padang",
+      "email": "jelmayora24@gmail.com"
+    }

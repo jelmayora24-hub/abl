@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Semua Order (Gateway)
+method: GET
+url: 'http://localhost:8080/order-query/api/order'
+order: 5000
+headers:
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1MTQ1MTY5fQ.PLcgU5MrOdqXl752B1peZeSmRBUKCCDMM0oujj3YCUs'

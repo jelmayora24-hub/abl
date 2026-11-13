@@ -1,0 +1,18 @@
+$kind: http-request
+name: Tambah Produk 1
+method: POST
+url: 'http://localhost:8081/api/produk'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1MTQ1MTY5fQ.PLcgU5MrOdqXl752B1peZeSmRBUKCCDMM0oujj3YCUs'
+body:
+  type: json
+  content: |-
+    {
+      "nama": "Laptop ASUS",
+      "satuan": "Unit",
+      "harga": 10000000
+    }

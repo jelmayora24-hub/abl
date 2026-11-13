@@ -1,0 +1,5 @@
+﻿$kind: http-request
+name: Get Semua Produk
+method: GET
+url: 'http://localhost:8081/api/produk'
+order: 3000

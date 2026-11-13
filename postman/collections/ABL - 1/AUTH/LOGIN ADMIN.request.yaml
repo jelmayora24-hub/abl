@@ -1,0 +1,15 @@
+﻿$kind: http-request
+name: LOGIN ADMIN
+method: POST
+url: 'http://localhost:8084/api/auth/login'
+order: 4000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "jeli",
+      "password": "123"
+    }

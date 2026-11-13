@@ -1,0 +1,5 @@
+﻿$kind: http-request
+name: Get Semua Order
+method: GET
+url: 'http://localhost:8085/api/order'
+order: 4000

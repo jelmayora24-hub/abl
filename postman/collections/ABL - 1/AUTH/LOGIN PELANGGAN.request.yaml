@@ -1,0 +1,15 @@
+﻿$kind: http-request
+name: LOGIN PELANGGAN
+method: POST
+url: 'http://localhost:8084/api/auth/login'
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "pelanggan1",
+      "password": "123"
+    }

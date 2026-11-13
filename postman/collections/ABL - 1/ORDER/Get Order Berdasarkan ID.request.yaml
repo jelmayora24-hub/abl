@@ -1,0 +1,5 @@
+﻿$kind: http-request
+name: Get Order Berdasarkan ID
+method: GET
+url: 'http://localhost:8085/api/order/1'
+order: 5000

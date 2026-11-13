@@ -1,0 +1,17 @@
+﻿$kind: http-request
+name: Update Order
+method: PUT
+url: 'http://localhost:8082/api/order/1'
+order: 6000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "pelangganId": 1,
+      "produkId": 1,
+      "jumlah": 5,
+      "tanggal": "2026-11-06"
+    }

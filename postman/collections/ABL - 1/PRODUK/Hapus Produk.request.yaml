@@ -1,0 +1,6 @@
+$kind: http-request
+name: Hapus Produk
+method: DELETE
+url: 'http://localhost:8081/api/produk/1'
+order: 6000
+
