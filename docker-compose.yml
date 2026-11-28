@@ -7,7 +7,10 @@ services:
     ports:
       - "8761:8761"
     networks:
-      - spring-microservices-net
+      spring-microservices-net:
+        aliases:
+          - eureka-server
+          - eureka-service
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:8761/ || exit 1"]
       interval: 15s
@@ -23,9 +26,15 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      SERVER_PORT: "8080"
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -37,14 +46,19 @@ services:
       context: ./produk
       dockerfile: Dockerfile
     container_name: produk-service
-    ports:
-      - "8081:8081"
+    #ports:
+    #  - "8081:8081"
     expose:
       - "8081"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -56,14 +70,19 @@ services:
       context: ./pelanggan
       dockerfile: Dockerfile
     container_name: pelanggan-service
-    ports:
-      - "8083:8083"
+    #ports:
+    #  - "8083:8083"
     expose:
       - "8083"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -75,14 +94,19 @@ services:
       context: ./auth
       dockerfile: Dockerfile
     container_name: auth-service
-    ports:
-      - "8084:8084"
+    #ports:
+    #  - "8084:8084"
     expose:
       - "8084"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -94,15 +118,20 @@ services:
       context: ./order
       dockerfile: Dockerfile
     container_name: order-service
-    ports:
-      - "8082:8082"
+    #ports:
+    #  - "8082:8082"
     expose:
       - "8082"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
-      - SPRING_RABBITMQ_HOST=host.docker.internal
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      SPRING_RABBITMQ_HOST: host.docker.internal
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -114,15 +143,20 @@ services:
       context: ./order-query
       dockerfile: Dockerfile
     container_name: order-query-service
-    ports:
-      - "8085:8085"
+    #ports:
+    #  - "8085:8085"
     expose:
       - "8085"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
-      - SPRING_RABBITMQ_HOST=host.docker.internal
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      SPRING_RABBITMQ_HOST: host.docker.internal
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
@@ -134,20 +168,49 @@ services:
       context: ./email
       dockerfile: Dockerfile
     container_name: email-service
-    ports:
-      - "8086:8086"
+    #ports:
+    #  - "8086:8086"
     expose:
       - "8086"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-service:8761/eureka/
-      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
-      - SPRING_RABBITMQ_HOST=host.docker.internal
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      SPRING_RABBITMQ_HOST: host.docker.internal
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+      MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_ENABLED: "true"
+      MANAGEMENT_HEALTH_SHOW_DETAILS: "always"
+      MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
     depends_on:
       - eureka-service
     restart: on-failure
     networks:
       - spring-microservices-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus:/etc/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    ports:
+      - "9090:9090"
+    networks:
+      - spring-microservices-net
+    depends_on:
+      - eureka-service
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - spring-microservices-net
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
 
 networks:
   spring-microservices-net:

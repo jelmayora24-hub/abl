@@ -1,0 +1,18 @@
+$kind: http-request
+name: Kirim Email (Gateway)
+method: POST
+url: 'http://localhost:8080/email/api/email/send'
+order: 6000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1NzQzMDM2fQ.TteCWr88v2ThyCe6zZU4z8pyzvu2ptT8UuX69NH26sA'
+body:
+  type: json
+  content: |-
+    {
+      "to": "jelmayora24@gmail.com",
+      "subject": "Struk Pembelian Order #1",
+      "body": "Halo Jeli,\n\nTerima kasih telah melakukan pemesanan. Berikut rincian order Anda:\nID Order : 1\nTanggal  : 2026-11-27\nProduk   : Laptop ASUS\nJumlah   : 5\nTotal    : Rp 50000000\n\nSalam,\nToko Jeli"
+    }

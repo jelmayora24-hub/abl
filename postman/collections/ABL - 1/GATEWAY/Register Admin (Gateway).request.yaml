@@ -1,0 +1,18 @@
+$kind: http-request
+name: Register Admin (Gateway)
+method: POST
+url: 'http://localhost:8080/auth/api/auth/register'
+order: 2500
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqZWxpIiwiaWF0IjoxNzk1NzQzMDM2fQ.TteCWr88v2ThyCe6zZU4z8pyzvu2ptT8UuX69NH26sA'
+body:
+  type: json
+  content: |-
+    {
+      "username": "jeli",
+      "password": "123",
+      "role": "ADMIN"
+    }
