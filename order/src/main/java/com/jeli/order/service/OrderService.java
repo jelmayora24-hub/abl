@@ -7,6 +7,7 @@ import com.jeli.order.repository.OrderRepository;
 import com.jeli.order.vo.DataEmail;
 import com.jeli.order.vo.Pelanggan;
 import com.jeli.order.vo.Produk;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@Slf4j
 public class OrderService {
 
     @Autowired
@@ -31,14 +33,17 @@ public class OrderService {
     private ObjectMapper objectMapper;
 
     public List<Order> getAll() {
+        log.info("Mengambil semua data order");
         return orderRepository.findAll();
     }
 
     public Order getById(Long id) {
+        log.info("Mencari order dengan id: {}", id);
         return orderRepository.findById(id).orElse(null);
     }
 
     public Order save(Order order) throws JsonProcessingException {
+        log.info("Membuat order baru untuk produkId: {} dan pelangganId: {}", order.getProdukId(), order.getPelangganId());
         Produk produk = restTemplate.getForObject("http://PRODUK/api/produk/" + order.getProdukId(), Produk.class);
         Pelanggan pelanggan = restTemplate.getForObject("http://PELANGGAN/api/pelanggan/" + order.getPelangganId(), Pelanggan.class);
 
@@ -46,6 +51,7 @@ public class OrderService {
         order.setTotal(produk.getHarga() * order.getJumlah());
 
         Order orderSimpan = orderRepository.save(order);
+        log.info("Order berhasil disimpan dengan id: {}", orderSimpan.getId());
 
         String eventJson = objectMapper.writeValueAsString(orderSimpan);
         rabbitTemplate.convertAndSend("order_event_queue", eventJson);
