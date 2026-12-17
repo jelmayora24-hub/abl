@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/jelmayora24-hub/ABL_2411081012.git'
+                checkout scm
             }
         }
 
