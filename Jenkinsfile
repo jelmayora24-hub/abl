@@ -1,32 +1,55 @@
 pipeline {
     agent any
 
+    environment {
+        APP_NAME = 'produk-service'
+        IMAGE_NAME = 'produk-service-local'
+        HOST_PORT = '8081'
+        CONTAINER_PORT = '8081'
+    }
+
     stages {
-        stage('Checkout') {
+        stage('Checkout Code') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Build Produk') {
+        stage('Build & Test (Maven)') {
             steps {
                 dir('Produk') {
-                    sh 'chmod +x mvnw && ./mvnw clean package -DskipTests'
+                    bat 'mvnw.cmd clean package -DskipTests=false -Dmaven.repo.local="C:\\Users\\acer\\.m2\\repository"'
                 }
             }
         }
 
-        stage('Test') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Menjalankan pengecekan build produk...'
-                sh 'ls -lh Produk/target/*.jar'
+                dir('Produk') {
+                    script {
+                        bat "docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -t ${IMAGE_NAME}:latest ."
+                    }
+                }
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy ke Docker Desktop') {
             steps {
-                echo 'Build berhasil! Aplikasi Produk siap dijalankan.'
+                script {
+                    bat "docker stop ${APP_NAME} || exit 0"
+                    bat "docker rm ${APP_NAME} || exit 0"
+                    bat "docker run -d --name ${APP_NAME} -p ${HOST_PORT}:${CONTAINER_PORT} ${IMAGE_NAME}:latest"
+                }
             }
+        }
+    }
+
+    post {
+        success {
+            echo "Sukses! Service produk berjalan di http://localhost:${HOST_PORT}"
+        }
+        failure {
+            echo "Build gagal. Periksa log pada stage yang berwarna merah."
         }
     }
 }
